@@ -1,7 +1,11 @@
 (()=>{
-  const nativeFetch=window.fetch.bind(window);
-  window.fetch=(input,init={})=>['GET','HEAD'].includes(String(init.method||'GET').toUpperCase())?nativeFetch(input,init):Promise.reject(new Error('公开页面为只读模式'));
-  const lock=()=>document.querySelectorAll('#reloadBtn,#coreStockForm,#phaseSave,label:has(#phaseChoice),[data-core-delete]').forEach(el=>el.hidden=true);
-  document.body.insertAdjacentHTML('afterbegin','<div class="public-readonly-notice">公开只读版 · 数据由站点所有者维护</div>');
-  lock();new MutationObserver(lock).observe(document.body,{childList:true,subtree:true});
+ function openDay(date){
+  if(!payload)return;
+  openPhaseModal();dom.phaseDate.value=date;dom.phaseDate.onchange()
+ }
+ document.querySelector('#writeCycle').onclick=()=>openDay(extraDays().at(-1));
+ document.querySelectorAll('.dayCycle').forEach(b=>b.onclick=()=>openDay(b.dataset.day));
+ document.querySelector('#cycleExport').onclick=()=>{
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({cycles:manualCycles},null,2)],{type:'application/json'}));a.download='南七作手-情绪周期.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+ };
 })();

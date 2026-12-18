@@ -1,2 +1,15 @@
-.public-readonly-notice{margin:0;padding:9px 18px;text-align:center;background:#18243a;color:#a9c8f6;font-size:13px;border-bottom:1px solid #2b3b57}
-#reloadBtn,#coreStockForm,#phaseSave,label:has(#phaseChoice),[data-core-delete]{display:none!important}
+#reloadBtn,#coreStockForm,[data-core-delete]{display:none!important}
+.shell .fresh{background:#141d2c;color:#eaf0fa;border-color:#2c384c}
+.shell .fresh h2,.shell .fresh td{color:#edf3ff}
+.shell .fresh p,.shell .fresh th,.cycleTools{color:#aab9ce}
+.shell .fresh td,.shell .fresh th{border-color:#2c394e}
+.shell .fresh tr:first-child td{background:#20344c}
+.shell .fresh summary{color:#b5c8e5;margin-top:14px;font-size:14px}
+.cyclebar,.cycleTools{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:13px}
+.cycleTools{justify-content:space-between;padding:6px 0}
+.shell .fresh button,#phaseModal #phaseSave,#cycleExport{border:1px solid #48739c;border-radius:8px;background:#23476d;color:#edf6ff;padding:8px 13px;cursor:pointer}
+.shell .fresh button:hover,#phaseModal button:hover{filter:brightness(1.25)}
+.shell .fresh .dayCycle,#cycleExport{background:#192b41;color:#acd5ff;padding:5px 9px}
+#phaseModal .temperature-dialog-actions,#phaseModal .temperature-dialog-head{flex-wrap:wrap;gap:10px}
+#phaseModal .temperature-dialog{max-height:94dvh;overflow:auto}
+@media(max-width:650px){#phaseModal .temperature-dialog-actions{justify-content:flex-start}#phaseModal .modal-close{position:absolute;right:12px;top:12px}.shell .fresh{padding:12px}.shell .fresh table{min-width:860px}}

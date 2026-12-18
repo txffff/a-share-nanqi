@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>南七作手</title>
   <link rel="stylesheet" href="styles.css?v=20261010-review-signals2">
-<link rel="stylesheet" href="environment.css?v=20261010-morandi-percentile1">  <link rel="stylesheet" href="public-readonly.css?v=1">
+<link rel="stylesheet" href="environment.css?v=20261010-morandi-percentile1">  <link rel="stylesheet" href="public-readonly.css?v=cycle2">
 </head>
 <body>
   <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
@@ -111,11 +111,11 @@
           <label>观察窗口<select id="phasePeriod"><option value="20">近20日</option><option value="40">近40日</option><option value="60">近60日</option><option value="90">近90日</option><option value="all">全部</option></select></label>
           <label>选择日期<select id="phaseDate"></select></label>
           <label>人工周期<select id="phaseChoice"><option value="">未填写</option><option>主升期</option><option>高位分歧</option><option>退潮期</option><option>退潮冰点</option><option>混沌期</option><option>混沌冰点</option><option>主升启动</option><option>主升→分歧</option><option>主升</option></select></label>
-          <button id="phaseSave" type="button">保存</button>
+          <button id="phaseSave" type="button">保存到本机</button>
           <button id="phaseModalClose" class="modal-close" type="button" aria-label="关闭情绪周期走势">×</button>
         </div>
       </div>
-      <div id="phaseChart" class="chart temperature-chart" role="img" aria-label="每日情绪周期走势图"></div>
+      <div class="cycleTools"><span id="cycleStatus" role="status">仅保存到当前浏览器，清除网站数据前请导出备份。</span><button id="cycleExport">导出记录</button></div><div id="phaseChart" class="chart temperature-chart" role="img" aria-label="每日情绪周期走势图"></div>
       <div class="chart-foot"><span><i class="legend-line phase-legend"></i>情绪周期轨迹</span><span id="phaseChartSummary">—</span></div>
     </section>
   </div>
@@ -142,7 +142,7 @@
       <div class="chart-foot"><span><i class="legend-line multiboard-legend"></i>指数 · MA5 · MA10 · MA20</span><span id="multiBoardChartSummary">—</span></div>
     </section>
   </div>
-  <script src="app.js?v=20261010-review-signals3"></script>
-<script src="environment.js?v=20260926-relay-autoload1"></script><script src="public-readonly.js?v=1"></script>
+  <script src="app.js?v=cycle2"></script>
+<script src="environment.js?v=20260926-relay-autoload1"></script><script src="public-readonly.js?v=cycle2"></script>
 </body>
 </html>
