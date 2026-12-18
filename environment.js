@@ -16,7 +16,7 @@ function chart(points,label,count=false){const present=points.filter(x=>valid(x.
 function render(){
 rememberExpanded();
 const report=db.reports[idx],rows=db.market.rows.filter(r=>r.date<=report.date),i=rows.length-1,m=rows[i],mp=rows[i-1],relay=report.relay,failure=report.failure,hf=report.high_follow_stats;
-payload={...db.market,rows};renderKpis(rows);renderTable(rows);renderChart(rows);renderRelayMatrix(rows);updateTemperatureExplanation(rows);if(!dom.temperatureModal.hidden)renderTemperatureChart(rows);if(!dom.phaseModal.hidden)renderPhaseChart(rows);if(!dom.metricModal.hidden)renderMetricChart(rows);
+payload={...db.market,rows};renderKpis(rows);showCycles();renderTable(rows);renderChart(rows);renderRelayMatrix(rows);updateTemperatureExplanation(rows);if(!dom.temperatureModal.hidden)renderTemperatureChart(rows);if(!dom.phaseModal.hidden)renderPhaseChart(phaseCalendarRows(rows));if(!dom.metricModal.hidden)renderMetricChart(rows);
 const current=report.date===db.asof,liveMode=current&&!db.final;
 const cohortN=report.cohort?.length||0,failureN=failure.total.n;
 dom.phaseCard.title+=` · ${liveMode?'暂未封板':'断板'}有效${failureN}/${cohortN}只，中位数${p(failure.total.median,2)}，跌幅≥7%占比${ratio(failure.total.severe)}`;
