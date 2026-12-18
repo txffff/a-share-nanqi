@@ -1,0 +1,38 @@
+name: Daily market close
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "45 7,9 * * 1-5"
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: nanqi-market
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    environment:
+      name: github-pages
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node update.cjs && node build.cjs --public
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add daily.json index.html dashboard.html
+          if ! git diff --cached --quiet; then
+            git commit -m 'Refresh daily market close'
+            git push
+          fi
+          mkdir public
+          cp -r data *.css *.js dashboard.html index.html .nojekyll public/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+      - uses: actions/deploy-pages@v4
