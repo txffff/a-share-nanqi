@@ -31,7 +31,7 @@ jobs:
             git push
           fi
           mkdir public
-          cp -r data *.css *.js dashboard.html index.html .nojekyll public/
+          cp -r data *.css *.js dashboard.html index.html pro.html daily.json .nojekyll public/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public
